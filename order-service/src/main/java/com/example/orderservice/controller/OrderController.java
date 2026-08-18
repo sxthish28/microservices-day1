@@ -1,24 +1,30 @@
 package com.example.orderservice.controller;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.orderservice.entity.Order;
-import com.example.orderservice.service.OrderService;
+import com.example.orderservice.client.UserClient;
+import com.example.orderservice.dto.UserResponse;
 
 @RestController
-@RequestMapping("/api/orders")
-public class OrderController {
+@RequestMapping("/orders")
+public class OrderController 
+{
+    private final UserClient userClient;
 
-    private final OrderService orderService;
-
-    public OrderController(OrderService orderService) {
-        this.orderService = orderService;
+    public OrderController(UserClient userClient) {
+        this.userClient = userClient;
     }
 
-    @PostMapping
-    public ResponseEntity<Order> createOrder(@RequestParam Long productId,@RequestParam int quantity) 
-    {
-        return ResponseEntity.ok(orderService.createOrder(productId, quantity));
+    @GetMapping("/{orderId}")
+    public String getOrder(@PathVariable Long orderId) {
+
+        UserResponse user = userClient.getUser(1001L);
+
+        if (user == null) {
+            return "User service is temporarily unavailable. Please try again later.";
+        }
+
+        return "Order " + orderId
+                + " belongs to " + user.name();
     }
 }

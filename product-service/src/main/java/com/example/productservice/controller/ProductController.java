@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.productservice.dto.ProductResponse;
 import com.example.productservice.entity.Product;
 import com.example.productservice.service.ProductService;
 
@@ -33,9 +34,18 @@ public class ProductController
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) 
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id) 
     {
-        return ResponseEntity.ok(productService.getProductById(id));
+    	 Product product = productService.getProductById(id);
+
+    	 ProductResponse response = new ProductResponse();
+
+    	 response.setId(product.getId());
+    	 response.setName(product.getName());
+    	 response.setPrice(product.getPrice());
+    	 response.setQuantity(product.getQuantity());
+
+    	 return ResponseEntity.ok(response);
     }
 
     @PutMapping("/{id}")

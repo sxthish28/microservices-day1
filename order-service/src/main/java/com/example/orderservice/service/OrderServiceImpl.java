@@ -2,7 +2,8 @@ package com.example.orderservice.service;
 
 import org.springframework.stereotype.Service;
 
-import com.example.orderservice.client.ProductClient;
+import com.example.orderservice.client.PaymentServiceClient;
+import com.example.orderservice.client.ProductServiceClient;
 import com.example.orderservice.dto.ProductResponse;
 import com.example.orderservice.entity.Order;
 import com.example.orderservice.repository.OrderRepository;
@@ -11,18 +12,23 @@ import com.example.orderservice.repository.OrderRepository;
 public class OrderServiceImpl implements OrderService 
 {
     private final OrderRepository orderRepository;
-    private final ProductClient productClient;
+    private final ProductServiceClient productServiceClient;
+    private final PaymentServiceClient paymentServiceClient;
 
-    public OrderServiceImpl(OrderRepository orderRepository,ProductClient productClient) 
+    public OrderServiceImpl(OrderRepository orderRepository,ProductServiceClient productServiceClient,PaymentServiceClient paymentServiceClient) 
     {
         this.orderRepository = orderRepository;
-        this.productClient = productClient;
+        this.productServiceClient = productServiceClient;
+        this.paymentServiceClient =paymentServiceClient;
     }
 
     @Override
     public Order createOrder(Long productId, int quantity) 
     {
-        ProductResponse product = productClient.getProductById(productId);
+        ProductResponse product = productServiceClient.getProductById(productId);
+        String paymentResponse = paymentServiceClient.makePayment();
+
+        System.out.println("Payment Response: " + paymentResponse);
 
         double totalPrice =product.getPrice() * quantity;
 

@@ -1,0 +1,24 @@
+# Maven
+target/
+*.class
+
+# Spring Boot
+*.log
+
+# Eclipse
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
